@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Helping Hands",
+    "address": "0xCBa9facB1f4532149F6f718003e571B7caD762DD",
+    "pin": "1111",
+    "valid": true,
+    "description": "Food & relief operations"
+  },
+  {
+    "name": "Bright Futures",
+    "address": "0xcDD707231dc85DA8C10Db02E95A9B2Ac8c860EE4",
+    "pin": "2222",
+    "valid": true,
+    "description": "Education and scholarships"
+  },
+  {
+    "name": "PowerForAll",
+    "address": "0x2f6b89E43F7D72Ce546E548e01909fa6fD932477",
+    "pin": "3333",
+    "valid": true,
+    "description": "Electricity & infrastructure"
+  },
+  {
+    "name": "Fake NGO",
+    "address": "0x1111111111111111111111111111111111111111",
+    "pin": "4444",
+    "valid": false,
+    "description": "Invalid NGO"
+  }
+]

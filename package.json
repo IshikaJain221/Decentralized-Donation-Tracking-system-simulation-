@@ -1,0 +1,31 @@
+{
+  "name": "decentralized-donation-platform",
+  "version": "1.0.0",
+  "description": "Decentralized donation platform with blockchain integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "ethers": "^6.15.0",
+    "express": "^4.21.2",
+    "mongoose": "^7.6.3",
+    "nodemailer": "^6.10.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.0.3",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.0",
+    "@types/node": "^22.18.11",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "^3.0.7",
+    "nodemon": "^3.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.8.0",
+    "viem": "^2.38.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}

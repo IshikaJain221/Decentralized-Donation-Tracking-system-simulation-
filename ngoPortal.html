@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Portal - Transparency Dashboard</title>
+  <style>
+    body {
+      font-family: Poppins, sans-serif;
+      background: #f8f9fc;
+      padding: 40px;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin: auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    select, input {
+      width: 80%;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .record {
+      background: #e9f7ef;
+      margin: 10px auto;
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 NGO Transparency Dashboard</h1>
+  <div class="container">
+    <h3>Record Your Spending</h3>
+    <select id="category">
+      <option value="">Select Category</option>
+      <option>🍛 Food</option>
+      <option>💡 Electricity</option>
+      <option>👕 Clothes</option>
+      <option>🏥 Healthcare</option>
+      <option>📚 Education</option>
+    </select>
+    <input type="number" id="amount" placeholder="Amount (in ETH)">
+    <button onclick="addRecord()">Record Spending</button>
+    <div id="list"></div>
+  </div>
+
+  <script>
+    const records = [];
+
+    function addRecord() {
+      const cat = document.getElementById('category').value;
+      const amt = document.getElementById('amount').value;
+      if (!cat || !amt) return alert('Please select a category and amount');
+
+      records.push({ cat, amt });
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      const list = document.getElementById('list');
+      list.innerHTML = '<h4>🧾 Transaction Records:</h4>';
+      records.forEach((r, i) => {
+        list.innerHTML += `<div class="record">#${i + 1} — ${r.cat}: ${r.amt} ETH</div>`;
+      });
+    }
+  </script>
+  <div class="mt-6 text-center">
+  <button 
+    onclick="window.location.href='index.html'" 
+    class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg shadow-sm transition"
+  >
+    ⬅️ Back to Homepage
+  </button>
+</div>
+
+</body>
+</html>

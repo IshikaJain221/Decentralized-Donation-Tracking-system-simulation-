@@ -1,0 +1,90 @@
+[
+  {
+    "name": "green",
+    "email": "g@gmail.com",
+    "tan": "1000",
+    "description": "No description provided",
+    "status": "approved",
+    "hash": "0xa87bdc72ed38e"
+  },
+  {
+    "name": "ChildrenNgo",
+    "email": "ngo@gmail.com",
+    "tan": "1000",
+    "description": "No description provided",
+    "status": "approved",
+    "hash": "0xd85d5d42a74b1"
+  },
+  {
+    "name": "Disabled",
+    "email": "d@gmail.com",
+    "tan": "3000",
+    "description": "No description provided",
+    "status": "approved",
+    "hash": "0x061c412a341be"
+  },
+  {
+    "name": "adopt",
+    "email": "adopt@gmail.com",
+    "tan": "2000",
+    "description": "No description provided",
+    "status": "approved",
+    "hash": "0x5b12fc50aec33"
+  },
+  {
+    "name": "BloodCancer",
+    "email": "blood@gmail.com",
+    "tan": "1000",
+    "description": "No description provided",
+    "status": "approved",
+    "hash": "0xe8d5ee6e90ec4"
+  },
+  {
+    "name": "saveTrees",
+    "email": "save@gmail.com",
+    "tan": "1000",
+    "description": "No description provided",
+    "status": "approved",
+    "hash": "0xac901e9f89e6"
+  },
+  {
+    "name": "Indian",
+    "email": "indian@gmail.com",
+    "tan": "1000",
+    "description": "ngo of india",
+    "status": "approved",
+    "link": "https://goodngo.org",
+    "rating": 5,
+    "hash": "0xf79603c50831"
+  },
+  {
+    "name": "unknown",
+    "email": "u@gmail.com",
+    "tan": "1000",
+    "description": "abababab",
+    "status": "approved",
+    "link": "https://unknown.org/",
+    "rating": 3,
+    "hash": "0x9a993ece25e59"
+  },
+  {
+    "name": "helping",
+    "email": "j@gmail.com",
+    "tan": "1000",
+    "description": "agag",
+    "status": "approved",
+    "link": "https://goodngo.org/",
+    "rating": 5,
+    "hash": "0x57b3a02708ee7"
+  },
+  {
+    "name": "HelpingNGO",
+    "email": "reg@gmail.com",
+    "tan": "1000",
+    "description": "abcd",
+    "status": "approved",
+    "link": "goodngo.com",
+    "rating": 5,
+    "hash": "0xa1705ed4b3124"
+  }
+]

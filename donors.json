@@ -1,0 +1,14 @@
+[
+  {
+    "aadhaar": "111122223333",
+    "email": "i@gmail.com",
+    "status": "approved",
+    "hash": "0xc2a6043fd5ffc"
+  },
+  {
+    "aadhaar": "123456",
+    "email": "donor@gmail.com",
+    "status": "approved",
+    "hash": "0x8dbcdef6feb69"
+  }
+]

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>View Approved NGOs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-green-50 min-h-screen">
+    <div class="p-6 max-w-4xl mx-auto">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-green-700 animate-fade-in">
+          🌿 Approved NGOs
+        </h1>
+        <div class="space-x-2">
+          <button
+            id="reload"
+            class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow-sm transition"
+          >
+            🔄 Reload
+          </button>
+          <a
+            href="index.html"
+            class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg shadow-sm transition"
+          >
+            ⬅️ Back
+          </a>
+        </div>
+      </div>
+
+      <!-- NGO List -->
+      <div
+        id="ngoContainer"
+        class="space-y-4 bg-white p-6 rounded-xl shadow-lg animate-fade-in"
+      >
+        <p class="text-gray-500 animate-pulse">Loading NGOs...</p>
+      </div>
+    </div>
+
+    <script type="module">
+      async function loadApprovedNGOs() {
+        const container = document.getElementById("ngoContainer");
+        container.innerHTML =
+          "<p class='text-gray-500 animate-pulse'>Loading NGOs...</p>";
+
+        try {
+          const res = await fetch("/api/admin/ngos");
+          if (!res.ok) throw new Error("Server error loading NGOs");
+          const ngos = await res.json();
+
+          const approved = ngos.filter(
+            (n) => n.status && n.status.trim().toLowerCase() === "approved"
+          );
+
+          if (!approved.length) {
+            container.innerHTML = `
+              <p class="text-gray-500">No approved NGOs yet. Please check back later.</p>`;
+            return;
+          }
+
+          container.innerHTML = approved
+            .map(
+              (n, i) => `
+              <div class="border-l-4 border-green-600 pl-4 py-3 bg-green-50 rounded-lg hover:shadow transition animate-fade-in">
+                <p class="text-lg text-green-700 font-semibold">${i + 1}. ${
+                n.name
+              }</p>
+                <p class="text-sm text-gray-700"><b>TAN:</b> ${n.tan}</p>
+                ${
+                  n.email
+                    ? `<p class="text-sm text-gray-500"><b>Email:</b> ${n.email}</p>`
+                    : ""
+                }
+                ${
+                  n.address
+                    ? `<p class="text-sm text-gray-500"><b>Address:</b> ${n.address}</p>`
+                    : ""
+                }
+                <p class="text-xs text-gray-400 mt-1">Status: ${
+                  n.status
+                }</p>
+              </div>`
+            )
+            .join("");
+        } catch (err) {
+          console.error(err);
+          container.innerHTML = `
+            <p class='text-red-500'>⚠️ Failed to load NGOs. Please check your connection.</p>`;
+        }
+      }
+
+      // Event: reload button
+      document.getElementById("reload").addEventListener("click", loadApprovedNGOs);
+
+      // Initial load
+      loadApprovedNGOs();
+    </script>
+
+    <style>
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.6s ease-in-out;
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NGO Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body
+    class="bg-gradient-to-b from-blue-100 to-blue-200 min-h-screen flex flex-col items-center"
+  >
+    <!-- Header -->
+    <header
+      class="bg-white shadow-md w-full p-4 flex justify-between items-center"
+    >
+      <h1 class="text-xl font-bold text-blue-700">💙 NGO Dashboard</h1>
+      <button
+        id="logoutBtn"
+        class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded transition-all"
+      >
+        Logout
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-3xl p-6 mt-6 bg-white rounded-2xl shadow-xl">
+      <section class="mb-8 text-center">
+        <h2 class="text-2xl font-semibold mb-2 text-blue-700">
+          Welcome, <span id="ngoName">NGO</span>
+        </h2>
+        <p class="text-gray-600">Email: <span id="ngoEmail"></span></p>
+        <p class="text-gray-600">TAN: <span id="ngoTan"></span></p>
+      </section>
+
+      <!-- Report Form -->
+      <section class="mb-10">
+        <h3 class="text-lg font-semibold text-blue-700 mb-3">
+          📝 Submit Spending Report
+        </h3>
+        <form id="reportForm" class="space-y-3">
+          <textarea
+            id="reportMessage"
+            placeholder="Explain how the funds were used..."
+            class="border p-3 w-full rounded focus:ring focus:ring-blue-300 outline-none"
+            rows="3"
+          ></textarea>
+          <button
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded transition-all"
+          >
+            Submit Report
+          </button>
+        </form>
+        <p id="reportMsg" class="mt-3 text-sm"></p>
+      </section>
+
+      <!-- Approved Reports -->
+      <section>
+        <h3 class="text-lg font-semibold text-blue-700 mb-3">
+          📢 Approved Reports
+        </h3>
+        <div
+          id="approvedReports"
+          class="space-y-3 max-h-60 overflow-y-auto text-sm"
+        >
+          <p class="text-gray-500 italic">No approved reports yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="mt-6 text-center">
+      <button
+        onclick="window.location.href='index.html'"
+        class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg shadow-sm transition"
+      >
+        ⬅️ Back to Homepage
+      </button>
+    </div>
+
+    <script>
+      // Retrieve NGO session
+      const ngo = JSON.parse(localStorage.getItem("ngo"));
+
+      if (!ngo) {
+        alert("Please log in as an NGO first.");
+        window.location.href = "ngoLogin.html";
+      }
+
+      // Populate details
+      document.getElementById("ngoName").textContent = ngo.name;
+      document.getElementById("ngoEmail").textContent = ngo.email;
+      document.getElementById("ngoTan").textContent = ngo.tan;
+
+      // Logout button
+      document.getElementById("logoutBtn").onclick = () => {
+        localStorage.removeItem("ngo");
+        window.location.href = "ngoLogin.html";
+      };
+
+      // Submit spending report
+      document.getElementById("reportForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const message = document
+          .getElementById("reportMessage")
+          .value.trim();
+        if (!message) return;
+
+        const res = await fetch("/api/ngo/report", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ngo: ngo.name, message }),
+        });
+
+        const data = await res.json();
+        const reportMsg = document.getElementById("reportMsg");
+        reportMsg.textContent = data.message;
+        reportMsg.classList.add("text-green-600");
+        document.getElementById("reportMessage").value = "";
+      };
+
+      // Load approved reports
+      async function loadApprovedReports() {
+        try {
+          const res = await fetch("/api/messages");
+          const data = await res.json();
+          const ngoReports = data.filter((r) => r.ngo === ngo.name);
+
+          const container = document.getElementById("approvedReports");
+          container.innerHTML = "";
+
+          if (!ngoReports.length) {
+            container.innerHTML =
+              '<p class="text-gray-500 italic">No approved reports yet.</p>';
+            return;
+          }
+
+          ngoReports.forEach((r) => {
+            const div = document.createElement("div");
+            div.className =
+              "bg-blue-50 border-l-4 border-blue-500 p-3 rounded text-left";
+            div.innerHTML = `<p class="text-gray-700">${r.message}</p>
+            <p class="text-xs text-gray-500 mt-1">${new Date(
+              r.time
+            ).toLocaleString()}</p>`;
+            container.appendChild(div);
+          });
+        } catch (err) {
+          console.error("Failed to load reports:", err);
+        }
+      }
+
+      loadApprovedReports();
+    </script>
+
+    <style>
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.5s ease-in-out;
+      }
+    </style>
+  </body>
+</html>

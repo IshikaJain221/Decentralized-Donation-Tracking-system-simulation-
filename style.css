@@ -1,0 +1,10 @@
+/* Create a small style file for shared styles */
+:root{--accent:#60a5fa}
+.btn{background:linear-gradient(90deg,#2563eb,#06b6d4);padding:12px;border-radius:10px;font-weight:600}
+.btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.08)}
+.btn-small{background:linear-gradient(90deg,#06b6d4,#06b6d4);padding:8px;border-radius:8px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));padding:16px;border-radius:12px}
+.message{padding:12px;border-radius:8px;margin-bottom:12px}
+.message.success{background:#052e09;color:#9ae6b4}
+.message.error{background:#2a0b0b;color:#fca5a5}
+.small-muted{font-size:.9rem;color:rgba(255,255,255,0.6)}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NGO Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .error-message {
+        color: red;
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+        text-align: left;
+      }
+    </style>
+  </head>
+
+  <body class="bg-green-50 flex flex-col items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-96 text-center">
+      <h1 class="text-2xl font-bold text-green-700 mb-4">🌿 NGO Registration</h1>
+
+      <form id="ngoForm" class="space-y-3">
+        <div id="nameError" class="error-message"></div>
+        <input id="name" placeholder="NGO Name" class="border p-2 w-full rounded" />
+
+        <div id="tanError" class="error-message"></div>
+        <input id="tan" placeholder="TAN Number" class="border p-2 w-full rounded" />
+
+        <div id="emailError" class="error-message"></div>
+        <input id="email" type="email" placeholder="Contact Email" class="border p-2 w-full rounded" />
+
+        <div id="linkError" class="error-message"></div>
+        <input id="link" placeholder="NGO Website / Reputation Link" class="border p-2 w-full rounded" />
+
+        <div id="descError" class="error-message"></div>
+        <textarea id="description" placeholder="Short Description" class="border p-2 w-full rounded"></textarea>
+
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded">Register NGO</button>
+      </form>
+
+      <p id="msg" class="mt-4 text-sm text-gray-600"></p>
+      <a href="index.html" class="block mt-4 text-green-600 hover:underline">⬅️ Back to Homepage</a>
+    </div>
+
+    <script>
+      // Validation function
+      function validateFields() {
+        document.querySelectorAll(".error-message").forEach((e) => (e.textContent = ""));
+        const name = document.getElementById("name");
+        const tan = document.getElementById("tan");
+        const email = document.getElementById("email");
+        const link = document.getElementById("link");
+        const description = document.getElementById("description");
+
+        let valid = true;
+
+        if (name.value.trim() === "") {
+          document.getElementById("nameError").textContent = "⚠️ Enter NGO name";
+          valid = false;
+        }
+        if (tan.value.trim() === "") {
+          document.getElementById("tanError").textContent = "⚠️ Enter TAN number";
+          valid = false;
+        }
+        if (email.value.trim() === "") {
+          document.getElementById("emailError").textContent = "⚠️ Enter contact email";
+          valid = false;
+        }
+        if (link.value.trim() === "") {
+          document.getElementById("linkError").textContent = "⚠️ Enter website or reputation link";
+          valid = false;
+        }
+        if (description.value.trim() === "") {
+          document.getElementById("descError").textContent = "⚠️ Enter a short description";
+          valid = false;
+        }
+
+        return valid;
+      }
+
+      // Handle form submit
+      document.getElementById("ngoForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("msg");
+        if (!validateFields()) return;
+
+        const name = nameField.value.trim();
+        const tan = tanField.value.trim();
+        const email = emailField.value.trim();
+        const link = linkField.value.trim();
+        const description = descField.value.trim();
+
+        msg.textContent = "Submitting...";
+        try {
+          const res = await fetch("/api/ngo/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, tan, email, link, description }),
+          });
+          const data = await res.json();
+          if (res.ok) {
+            msg.textContent = "✅ " + data.message;
+            msg.className = "text-green-600";
+          } else {
+            msg.textContent = "❌ " + data.message;
+            msg.className = "text-red-600";
+          }
+        } catch {
+          msg.textContent = "❌ Network error.";
+        }
+      };
+
+      const nameField = document.getElementById("name");
+      const tanField = document.getElementById("tan");
+      const emailField = document.getElementById("email");
+      const linkField = document.getElementById("link");
+      const descField = document.getElementById("description");
+    </script>
+    <script>
+const fields = [
+  { id: "name", message: "✏️ Type your NGO name" },
+  { id: "tan", message: "🔢 Enter valid TAN number" },
+  { id: "email", message: "📧 Type your contact email" },
+  { id: "link", message: "🌐 Add NGO website or reputation link" },
+  { id: "description", message: "🗒️ Write a short description about your NGO" },
+];
+
+// Create message divs dynamically above inputs
+fields.forEach(f => {
+  const input = document.getElementById(f.id);
+  if (!input) return;
+  
+  const msgDiv = document.createElement("div");
+  msgDiv.className = "typing-hint text-sm text-blue-600 mb-1 hidden";
+  msgDiv.textContent = f.message;
+  input.parentNode.insertBefore(msgDiv, input);
+  
+  input.addEventListener("focus", () => {
+    msgDiv.classList.remove("hidden");
+  });
+  input.addEventListener("blur", () => {
+    msgDiv.classList.add("hidden");
+  });
+  input.addEventListener("input", () => {
+    msgDiv.classList.remove("hidden");
+  });
+});
+</script>
+
+  </body>
+</html>

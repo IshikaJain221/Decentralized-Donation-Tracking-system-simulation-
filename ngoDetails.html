@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Details</title>
+  <link rel="stylesheet" href="ngo.css">
+</head>
+<body>
+  <header>
+    <h1 id="ngoName">NGO Details</h1>
+    <button class="logout-btn" onclick="back()">⬅ Back</button>
+  </header>
+
+  <div class="dashboard-container" id="ngoInfo">
+    <p>Loading NGO information...</p>
+  </div>
+
+  <script>
+    const ngos = {
+      1: {
+        name: "Helping Hands",
+        desc: "Focused on education, scholarships, and healthcare support for underprivileged children.",
+        location: "Pune, Maharashtra",
+        children: 120,
+        image: "images/education.jpg"
+      },
+      2: {
+        name: "Food for All",
+        desc: "Provides food and clean water to homeless and low-income families across India.",
+        location: "Mumbai, Maharashtra",
+        children: 80,
+        image: "images/food.jpg"
+      },
+      3: {
+        name: "Shelter & Care",
+        desc: "Works on housing and safety programs for women and children in need.",
+        location: "Delhi, India",
+        children: 150,
+        image: "images/shelter.jpg"
+      }
+    };
+
+    const id = localStorage.getItem("selectedNGO");
+    const ngo = ngos[id];
+    const container = document.getElementById("ngoInfo");
+    document.getElementById("ngoName").textContent = ngo.name;
+
+    container.innerHTML = `
+      <img src="${ngo.image}" alt="${ngo.name}" style="width:80%; border-radius:10px;">
+      <h2>${ngo.name}</h2>
+      <p><b>Description:</b> ${ngo.desc}</p>
+      <p><b>Location:</b> ${ngo.location}</p>
+      <p><b>Children Supported:</b> ${ngo.children}</p>
+      <input type="number" id="ethAmount" placeholder="Enter amount in ETH" step="0.001" style="padding:0.5rem; width:200px;">
+      <br>
+      <button class="donate-btn" onclick="donateEth()">💰 Donate via MetaMask</button>
+    `;
+
+    async function donateEth() {
+      if (typeof window.ethereum === 'undefined') {
+        alert("MetaMask not detected!");
+        return;
+      }
+
+      const ethAmount = document.getElementById("ethAmount").value;
+      if (!ethAmount || ethAmount <= 0) return alert("Enter valid ETH amount!");
+
+      try {
+        const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
+        const from = accounts[0];
+
+        const tx = {
+          from,
+          to: "0xAbC1234567890Def1234567890ABC1234567890", // replace with NGO wallet address
+          value: window.ethereum.utils ? 
+                 window.ethereum.utils.toWei(ethAmount, 'ether') :
+                 (BigInt(parseFloat(ethAmount) * 1e18)).toString()
+        };
+
+        await ethereum.request({ method: 'eth_sendTransaction', params: [tx] });
+        alert("✅ Donation successful!");
+      } catch (err) {
+        console.error(err);
+        alert("Donation failed.");
+      }
+    }
+
+    function back() {
+      window.location.href = "ngoDashboard.html";
+    }
+  </script>
+</body>
+</html>

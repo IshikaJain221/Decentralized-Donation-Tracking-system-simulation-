@@ -1,0 +1,103 @@
+<!doctype html>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gradient-to-b from-blue-900 to-sky-900 min-h-screen text-white">
+<div class="max-w-xl mx-auto p-6">
+<div class="card">
+<h1 class="text-2xl font-semibold">📝 Donor Registration</h1>
+<p class="small-muted">Join our transparent donation platform</p>
+<div id="messageArea"></div>
+
+
+<form id="registerForm" class="mt-4 space-y-3">
+<div>
+<label class="block small-muted">Aadhaar Number</label>
+<input id="aadhaar" class="w-full p-3 rounded bg-slate-800" placeholder="111122223333" />
+</div>
+<div>
+<label class="block small-muted">Email Address</label>
+<input id="email" type="email" class="w-full p-3 rounded bg-slate-800" placeholder="name@example.com" />
+</div>
+<div>
+<label class="block small-muted">Account Hash (use provided test accounts)</label>
+<select id="hash" class="w-full p-3 rounded bg-slate-800">
+<option value="0xAb8483F64d9C6d1EcF9b849Ae677dD3315835cb2">Donor — 0xAb84...3cb2</option>
+<option value="0x4B20993Bc481177ec7E8f571ceCaE8A9e22C02db">NGO1 — 0x4B20...02db</option>
+<option value="0x78731D3Ca6b7E34aC0F824c42a7cC18A495cabaB">NGO2 — 0x7873...abaB</option>
+<option value="0x617F2E2fD72FD9D5503197092aC168c91465E7f2">NGO3 — 0x617F...E7f2</option>
+</select>
+</div>
+
+
+<button class="btn w-full" type="submit">Register & Send OTP</button>
+</form>
+
+
+<div class="mt-4 small-muted">Already registered? <a href="donorLogin.html" class="text-sky-200 underline">Login here</a></div>
+<div class="mt-2 small-muted"><a href="index.html" class="underline">← Back to Home</a></div>
+</div>
+</div>
+
+
+<script>
+const API_BASE = 'http://localhost:3000';
+
+function showMessage(msg, type='success'){
+  document.getElementById('messageArea').innerHTML = `<div class="message ${type}">${msg}</div>`;
+}
+
+document.getElementById('registerForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+
+  const aadhaar = document.getElementById('aadhaar').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const hash = document.getElementById('hash').value.trim();
+
+  if (!aadhaar || !email || !hash)
+    return showMessage('⚠️ Please fill all fields','error');
+
+  try {
+    // Step 1️⃣: Verify Aadhaar + Send OTP (simulated)
+    const otpRes = await fetch(API_BASE + '/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ aadhaar, email })
+    });
+    const otpData = await otpRes.json();
+    if (!otpRes.ok) return showMessage(otpData.message || 'OTP failed','error');
+    console.log('✅ OTP:', otpData.message);
+
+    // Step 2️⃣: Actually register donor in DB
+    const regRes = await fetch(API_BASE + '/api/donor/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: email.split('@')[0],
+        email,
+        password: aadhaar, // Aadhaar used as temp password
+      })
+    });
+    const regData = await regRes.json();
+    if (!regRes.ok) return showMessage(regData.message || 'Registration failed','error');
+
+    showMessage('🎉 ' + regData.message + ' Redirecting...');
+    setTimeout(()=> window.location.href='otp.html', 1500);
+
+  } catch(err) {
+    showMessage('Server error: ' + err.message, 'error');
+  }
+});
+</script>
+  <div class="fixed bottom-4 right-4">
+  <a href="index.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 transition">
+    ← Back to Home
+  </a>
+</div>
+<div class="fixed bottom-4 right-4">
+  <a href="index.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 transition">
+    ← Back to Home
+  </a>
+</div>
+
+</body>
+</html>
